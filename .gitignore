@@ -28,3 +28,6 @@ data_export/
 !airbnb/_local_profiles/profiles.yml
 *.duckdb
 *.duckdb.wal
+
+# dbt anonymous user id
+.user.yml
