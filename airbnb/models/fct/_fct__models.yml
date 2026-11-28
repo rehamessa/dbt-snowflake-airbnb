@@ -1,0 +1,38 @@
+models:
+  - name: fct_reviews
+    description: >
+      Incremental fact table of guest reviews (only reviews with text).
+      review_id is a surrogate key built from listing, date, reviewer and text.
+    columns:
+
+      - name: review_id
+        description: Surrogate primary key of the review
+        data_tests:
+          - unique
+          - not_null
+
+      - name: listing_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_listings_cleansed')
+                field: listing_id
+
+      - name: reviewer_name
+        data_tests:
+          - not_null
+
+      - name: review_sentiment
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['positive', 'neutral', 'negative']
+
+  - name: fct_reviews_sentiment_score
+    description: Python model that adds a TextBlob polarity score (-1 to 1) to every review.
+    columns:
+      - name: review_id
+        description: Surrogate primary key of the review
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,2 @@
+fct_name,column_name,id_to_exclude,comment
+fct_model_fanout,parent,dim_listings_cleansed,"By design: the cleansed listings feed three separate consumers (BI join, Python model, host aggregation)"

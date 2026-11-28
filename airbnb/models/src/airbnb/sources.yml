@@ -1,9 +1,17 @@
 sources:
   - name: airbnb
+    description: >
+      Raw Inside Airbnb data, loaded as-is into the Snowflake RAW schema with COPY INTO (ELT).
+      All cleaning happens downstream in dbt.
     schema: raw
     tables:
       - name: listings
         identifier: raw_listings
+        description: One row per listing, as published by Inside Airbnb.
+        config:
+          loaded_at_field: updated_at
+          freshness:
+            warn_after: {count: 1, period: day}
         columns:
           - name: room_type
             data_tests:
@@ -19,9 +27,15 @@ sources:
 
       - name: hosts
         identifier: raw_hosts
+        description: One row per host.
+        config:
+          loaded_at_field: updated_at
+          freshness:
+            warn_after: {count: 1, period: day}
 
       - name: reviews
         identifier: raw_reviews
+        description: One row per guest review, with a pre-computed sentiment label.
         config:
           loaded_at_field: date
           freshness:

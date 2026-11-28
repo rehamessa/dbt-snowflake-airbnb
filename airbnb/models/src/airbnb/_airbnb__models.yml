@@ -1,0 +1,31 @@
+models:
+  - name: src_listings
+    description: Ephemeral staging model. Renames the raw listing columns; no business logic.
+    columns:
+      - name: listing_id
+        description: Primary key for the listing
+        data_tests:
+          - unique
+          - not_null
+
+  - name: src_hosts
+    description: Ephemeral staging model. Renames the raw host columns; no business logic.
+    columns:
+      - name: host_id
+        description: Primary key for the host
+        data_tests:
+          - unique
+          - not_null
+
+  - name: src_reviews
+    description: >
+      Ephemeral staging model. Renames the raw review columns.
+      A review has no natural id, so uniqueness is tested on the column combination.
+      The raw data has exact duplicates only among reviews without text; those rows are
+      dropped in fct_reviews, so the test is scoped to reviews that have text.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [listing_id, review_date, reviewer_name, review_text]
+          config:
+            where: "review_text is not null"
