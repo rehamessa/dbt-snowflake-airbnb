@@ -18,6 +18,8 @@ The same dbt code runs on **Snowflake** (cloud) and **DuckDB** (local, zero cost
 
 ## Architecture
 
+![Architecture](assets/architecture.png)
+
 ```mermaid
 flowchart LR
     A[Inside Airbnb CSVs] -->|COPY INTO| B[(Snowflake RAW)]
