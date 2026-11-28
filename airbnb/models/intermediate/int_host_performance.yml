@@ -24,31 +24,31 @@ models:
         data_type: string
       - name: total_listings
         description: Number of listings owned by the host
-        data_type: integer
+        data_type: bigint
       - name: avg_listing_price
         description: Average nightly price of the host's listings
-        data_type: number
+        data_type: decimal(10,2)
       - name: min_listing_price
         description: Cheapest listing of the host
-        data_type: number
+        data_type: decimal(10,2)
       - name: max_listing_price
         description: Most expensive listing of the host
-        data_type: number
+        data_type: decimal(10,2)
       - name: entire_home_count
         description: Number of 'Entire home/apt' listings
-        data_type: integer
+        data_type: bigint
       - name: private_room_count
         description: Number of 'Private room' listings
-        data_type: integer
+        data_type: bigint
       - name: shared_room_count
         description: Number of 'Shared room' listings
-        data_type: integer
+        data_type: bigint
       - name: hotel_room_count
         description: Number of 'Hotel room' listings
-        data_type: integer
+        data_type: bigint
       - name: avg_minimum_nights
         description: Average minimum stay across the host's listings
-        data_type: number
+        data_type: decimal(10,1)
       - name: portfolio_size
         description: Host size based on number of listings
         data_type: string

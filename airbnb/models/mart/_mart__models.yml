@@ -16,7 +16,7 @@ models:
           - not_null
       - name: listing_id
         description: The reviewed listing
-        data_type: integer
+        data_type: bigint
       - name: review_date
         description: When the review was written
         data_type: timestamp

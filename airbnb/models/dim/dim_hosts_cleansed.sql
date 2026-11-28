@@ -11,8 +11,8 @@ WITH src_hosts AS (
         {{ ref('src_hosts') }}
 )
 SELECT
-    host_id,
-    NVL(host_name, 'Anonymous') AS host_name,
+    CAST(host_id AS INTEGER) AS host_id,
+    COALESCE(host_name, 'Anonymous') AS host_name,
     is_superhost,
     created_at,
     updated_at

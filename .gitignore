@@ -24,3 +24,10 @@ data_export/
 
 # Dagster local run history
 .tmp_dagster_home_*/
+# DuckDB local target
+!airbnb/_local_profiles/profiles.yml
+*.duckdb
+*.duckdb.wal
+
+# dbt anonymous user id
+.user.yml

@@ -3,12 +3,15 @@ sources:
     description: >
       Raw Inside Airbnb data, loaded as-is into the Snowflake RAW schema with COPY INTO (ELT).
       All cleaning happens downstream in dbt.
+      On the local DuckDB target the same tables are read from the CSV backup in data_export/.
     schema: raw
     tables:
       - name: listings
         identifier: raw_listings
         description: One row per listing, as published by Inside Airbnb.
         config:
+          meta:
+            external_location: "read_csv('../data_export/raw_listings.csv', header = true, sample_size = -1)"
           loaded_at_field: updated_at
           freshness:
             warn_after: {count: 1, period: day}
@@ -18,17 +21,18 @@ sources:
               - dbt_expectations.expect_column_distinct_count_to_equal:
                   arguments:
                     value: 4
-
           - name: price
             data_tests:
               - dbt_expectations.expect_column_values_to_match_regex:
                   arguments:
-                    regex: "^\\\\$[0-9][0-9\\\\.]+$"
+                    regex: "^[$][0-9][0-9.]+$"
 
       - name: hosts
         identifier: raw_hosts
         description: One row per host.
         config:
+          meta:
+            external_location: "read_csv('../data_export/raw_hosts.csv', header = true, sample_size = -1, auto_type_candidates = ['BIGINT', 'DOUBLE', 'TIMESTAMP', 'VARCHAR'])"
           loaded_at_field: updated_at
           freshness:
             warn_after: {count: 1, period: day}
@@ -37,6 +41,8 @@ sources:
         identifier: raw_reviews
         description: One row per guest review, with a pre-computed sentiment label.
         config:
+          meta:
+            external_location: "read_csv('../data_export/raw_reviews.csv', header = true, sample_size = -1)"
           loaded_at_field: date
           freshness:
             warn_after: {count: 1, period: hour}
