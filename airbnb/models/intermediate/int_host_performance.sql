@@ -18,14 +18,14 @@ listing_metrics AS (
     SELECT
         host_id,
         COUNT(*)                                  AS total_listings,
-        ROUND(AVG(price), 2)                      AS avg_listing_price,
+        CAST(ROUND(AVG(price), 2) AS DECIMAL(10, 2)) AS avg_listing_price,
         MIN(price)                                AS min_listing_price,
         MAX(price)                                AS max_listing_price,
-        COUNT_IF(room_type = 'Entire home/apt')   AS entire_home_count,
-        COUNT_IF(room_type = 'Private room')      AS private_room_count,
-        COUNT_IF(room_type = 'Shared room')       AS shared_room_count,
-        COUNT_IF(room_type = 'Hotel room')        AS hotel_room_count,
-        ROUND(AVG(minimum_nights), 1)             AS avg_minimum_nights
+        CAST(COUNT_IF(room_type = 'Entire home/apt') AS BIGINT) AS entire_home_count,
+        CAST(COUNT_IF(room_type = 'Private room') AS BIGINT) AS private_room_count,
+        CAST(COUNT_IF(room_type = 'Shared room') AS BIGINT) AS shared_room_count,
+        CAST(COUNT_IF(room_type = 'Hotel room') AS BIGINT) AS hotel_room_count,
+        CAST(ROUND(AVG(minimum_nights), 1) AS DECIMAL(10, 1)) AS avg_minimum_nights
     FROM listings
     GROUP BY host_id
 )

@@ -12,7 +12,7 @@ WITH src_hosts AS (
 )
 SELECT
     host_id,
-    NVL(host_name, 'N/A') AS host_name,
+    COALESCE(host_name, 'N/A') AS host_name,
     is_superhost,
     created_at,
     updated_at

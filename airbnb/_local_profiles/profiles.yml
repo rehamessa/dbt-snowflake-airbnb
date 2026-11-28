@@ -1,0 +1,11 @@
+# Local DuckDB target: no cloud account needed.
+# Run from the airbnb/ folder:
+#   dbt build --profiles-dir _local_profiles
+airbnb:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: airbnb.duckdb
+      schema: dev
+      threads: 4

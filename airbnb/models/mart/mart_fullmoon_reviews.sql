@@ -27,4 +27,4 @@ SELECT
     END AS is_full_moon
 FROM fct_reviews r
 LEFT JOIN full_moon_dates fm
-    ON (TO_DATE(r.review_date) = DATEADD(DAY, 1, fm.full_moon_date))
+    ON (CAST(r.review_date AS DATE) = CAST({{ dbt.dateadd('day', 1, 'fm.full_moon_date') }} AS DATE))

@@ -24,14 +24,20 @@ models:
     +materialized: view
     +post-hook:
       - "INSERT INTO {{ target.schema }}.audit_log VALUES ('{{ this }}', CURRENT_TIMESTAMP)"
-    +grants:
-      select: ["transform", "reporter"]
+    # Snowflake roles; DuckDB has no grants
+    +grants: "{{ {'select': ['transform', 'reporter']} if target.type == 'snowflake' else {} }}"
     dim:
       +materialized: table
+      # Snowpark Python model: Snowflake only
+      dim_long_term_listings:
+        +enabled: "{{ target.type == 'snowflake' }}"
     src:
       +materialized: ephemeral
     fct:
       +tags: ['fact']
+      # Snowflake Python model (TextBlob): Snowflake only
+      fct_reviews_sentiment_score:
+        +enabled: "{{ target.type == 'snowflake' }}"
 
 seeds:
   # use our own exceptions seed (seeds/dbt_project_evaluator_exceptions.csv)

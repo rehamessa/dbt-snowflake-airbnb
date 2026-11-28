@@ -49,7 +49,7 @@ models:
 
       - name: host_id
         description: Primary key for the host
-        data_type: integer
+        data_type: bigint
         constraints:
           - type: not_null
         data_tests:
@@ -105,7 +105,7 @@ models:
     columns:
       - name: listing_id
         description: Primary key for the listing
-        data_type: integer
+        data_type: bigint
         data_tests:
           - unique
           - not_null
@@ -117,14 +117,14 @@ models:
         data_type: string
       - name: minimum_nights
         description: Minimum number of nights (0 in the source is cleansed to 1)
-        data_type: integer
+        data_type: bigint
       - name: price
         description: Nightly price in USD
-        data_type: number
+        data_type: decimal(10,2)
         data_tests:
-          - dbt_expectations.expect_column_values_to_be_of_type:
+          - dbt_expectations.expect_column_values_to_be_in_type_list:
               arguments:
-                column_type: number
+                column_type_list: ['number', 'decimal(10,2)']
           - dbt_expectations.expect_column_quantile_values_to_be_between:
               arguments:
                 quantile: .99
@@ -140,10 +140,10 @@ models:
         data_type: string
       - name: price_usd
         description: Same as price, kept for BI naming
-        data_type: number
+        data_type: decimal(10,2)
       - name: host_id
         description: The host's id
-        data_type: integer
+        data_type: bigint
       - name: host_name
         description: The host's name ('N/A' if missing)
         data_type: string
