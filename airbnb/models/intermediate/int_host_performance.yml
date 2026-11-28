@@ -12,7 +12,7 @@ models:
     columns:
       - name: host_id
         description: Primary key for the host
-        data_type: bigint
+        data_type: integer
         data_tests:
           - unique
           - not_null

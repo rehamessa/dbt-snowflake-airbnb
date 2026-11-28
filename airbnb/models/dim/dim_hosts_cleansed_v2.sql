@@ -11,7 +11,7 @@ WITH src_hosts AS (
         {{ ref('src_hosts') }}
 )
 SELECT
-    host_id,
+    CAST(host_id AS INTEGER) AS host_id,
     COALESCE(host_name, 'N/A') AS host_name,
     is_superhost,
     created_at,
