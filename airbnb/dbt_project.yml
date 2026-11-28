@@ -18,7 +18,7 @@ clean-targets:
 on-run-start:
   - "CREATE SCHEMA IF NOT EXISTS {{ target.schema }}"
   - "CREATE TABLE IF NOT EXISTS {{ target.schema }}.audit_log (model_name STRING, run_timestamp TIMESTAMP)"
-  
+
 models:
   airbnb:
     +materialized: view
@@ -33,10 +33,21 @@ models:
     fct:
       +tags: ['fact']
 
+seeds:
+  # use our own exceptions seed (seeds/dbt_project_evaluator_exceptions.csv)
+  dbt_project_evaluator:
+    dbt_project_evaluator_exceptions:
+      +enabled: false
+
 data_tests:
   +store_failures: true
   +schema: _test_failures
-
+  dbt_project_evaluator:
+    +severity: warn
 
 vars:
   user_name: default_user_name_for_this_project
+  # dbt_project_evaluator: map this project's layer names
+  staging_folder_name: 'src'
+  staging_prefixes: ['src_']
+  marts_prefixes: ['fct_', 'dim_', 'mart_']

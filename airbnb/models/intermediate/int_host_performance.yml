@@ -1,6 +1,10 @@
 models:
   - name: int_host_performance
     description: One row per host with listing counts, price statistics and host classifications.
+    config:
+      access: public
+      contract:
+        enforced: true
     data_tests:
       - dbt_expectations.expect_table_row_count_to_equal_other_table:
           arguments:
@@ -8,25 +12,64 @@ models:
     columns:
       - name: host_id
         description: Primary key for the host
+        data_type: integer
         data_tests:
           - unique
           - not_null
+      - name: host_name
+        description: The host's name
+        data_type: string
+      - name: is_superhost
+        description: Whether the host is a Superhost ('t' / 'f')
+        data_type: string
       - name: total_listings
         description: Number of listings owned by the host
+        data_type: integer
+      - name: avg_listing_price
+        description: Average nightly price of the host's listings
+        data_type: number
+      - name: min_listing_price
+        description: Cheapest listing of the host
+        data_type: number
+      - name: max_listing_price
+        description: Most expensive listing of the host
+        data_type: number
+      - name: entire_home_count
+        description: Number of 'Entire home/apt' listings
+        data_type: integer
+      - name: private_room_count
+        description: Number of 'Private room' listings
+        data_type: integer
+      - name: shared_room_count
+        description: Number of 'Shared room' listings
+        data_type: integer
+      - name: hotel_room_count
+        description: Number of 'Hotel room' listings
+        data_type: integer
+      - name: avg_minimum_nights
+        description: Average minimum stay across the host's listings
+        data_type: number
       - name: portfolio_size
         description: Host size based on number of listings
+        data_type: string
         data_tests:
           - accepted_values:
               arguments:
                 values: ['inactive', 'single_listing', 'small_portfolio', 'medium_portfolio', 'large_portfolio']
       - name: host_status
+        description: superhost or standard
+        data_type: string
         data_tests:
           - accepted_values:
               arguments:
                 values: ['superhost', 'standard']
       - name: host_tenure
         description: Host tenure relative to the latest date in the data
+        data_type: string
         data_tests:
           - accepted_values:
               arguments:
                 values: ['new_host', 'experienced_host', 'veteran_host']
+      - name: dominant_room_type
+        description: The room type the host lists most often
+        data_type: string

@@ -1,0 +1,38 @@
+models:
+  - name: mart_fullmoon_reviews
+    description: >
+      Reviews flagged as written the day after a full moon (microbatch, yearly batches).
+      Feeds the Power BI report.
+    config:
+      access: public
+      contract:
+        enforced: true
+    columns:
+      - name: review_id
+        description: Surrogate primary key of the review
+        data_type: string
+        data_tests:
+          - unique
+          - not_null
+      - name: listing_id
+        description: The reviewed listing
+        data_type: integer
+      - name: review_date
+        description: When the review was written
+        data_type: timestamp
+      - name: reviewer_name
+        description: Name of the guest
+        data_type: string
+      - name: review_text
+        description: The review text
+        data_type: string
+      - name: review_sentiment
+        description: positive / neutral / negative
+        data_type: string
+      - name: is_full_moon
+        description: "'full moon' if written the day after a full moon"
+        data_type: string
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['full moon', 'not full moon']
